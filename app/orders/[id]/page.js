@@ -156,7 +156,7 @@ export default function TrackOrderPage() {
     if (status !== 'authenticated') return
     const interval = setInterval(() => {
       fetchOrder()
-    }, 10000)
+    }, 5000)
     return () => clearInterval(interval)
   }, [status, orderId])
 
@@ -313,7 +313,7 @@ export default function TrackOrderPage() {
           {/* Auto refresh note */}
           {!isCancelled && (
             <p className="text-center text-xs text-gray-400 mt-4">
-              ↻ Updates every 10 seconds
+              ↻ Updates every 5 seconds
             </p>
           )}
         </div>

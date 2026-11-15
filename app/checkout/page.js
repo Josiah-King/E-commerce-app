@@ -56,7 +56,7 @@ export default function CheckoutPage() {
 
   }, [status, session, router])
 
-  // Check shop status — block checkout if closed
+  // Check shop status — block checkout if closed, and keep checking
   useEffect(() => {
     if (status !== 'authenticated') return
 
@@ -64,13 +64,17 @@ export default function CheckoutPage() {
       try {
         const response = await fetch('/api/shop')
         const data = await response.json()
-        if (response.ok && !data.isOpen) {
-          setShopOpen(false)
-          setError(
-            data.closedMessage
-              ? `We're currently closed — ${data.closedMessage}`
-              : "We're currently closed. Please check back soon."
-          )
+        if (response.ok) {
+          if (!data.isOpen) {
+            setShopOpen(false)
+            setError(
+              data.closedMessage
+                ? `We're currently closed — ${data.closedMessage}`
+                : "We're currently closed. Please check back soon."
+            )
+          } else {
+            setShopOpen(true)
+          }
         }
       } catch (error) {
         console.error('Failed to check shop status:', error)
@@ -78,6 +82,9 @@ export default function CheckoutPage() {
     }
 
     checkShopStatus()
+
+    const interval = setInterval(checkShopStatus, 5000)
+    return () => clearInterval(interval)
   }, [status])
 
   // Calculate total price

@@ -14,7 +14,21 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: 'Fries App',
-  description: 'Order chapati, mandazi and fries delivered to your hostel',
+  description: 'You order, we deliver!',
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Fries App',
+  },
+  icons: {
+    icon: '/icon-192x192.png',
+    apple: '/icon-192x192.png',
+  },
+}
+
+export const viewport = {
+  themeColor: '#f97316',
 }
 
 export default function RootLayout({ children }) {

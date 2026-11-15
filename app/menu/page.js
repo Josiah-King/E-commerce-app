@@ -79,7 +79,7 @@ export default function MenuPage() {
     checkActiveOrder()
   }, [status])
 
-  // Check if the shop is currently open
+  // Check if the shop is currently open, and keep checking while the page is open
   useEffect(() => {
     if (status !== 'authenticated') return
 
@@ -97,6 +97,9 @@ export default function MenuPage() {
     }
 
     fetchShopStatus()
+
+    const interval = setInterval(fetchShopStatus, 5000)
+    return () => clearInterval(interval)
   }, [status])
 
   function addToCart(product) {
