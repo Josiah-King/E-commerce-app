@@ -11,6 +11,7 @@ export default function OwnerNav() {
     { label: '📋 Orders', href: '/dashboard' },
     { label: '🍟 Products', href: '/products' },
     { label: '📊 Analytics', href: '/analytics' },
+    { label: '📍 Locations', href: '/locations' },
   ]
 
   return (

@@ -56,6 +56,7 @@ model Order {
   phone     String
   hostel    String
   roomNo    String
+  locationId String?
   mpesaRef  String?
   checkoutRequestId String?     @unique
   createdAt DateTime    @default(now())
@@ -97,4 +98,23 @@ model ShopSettings {
   isOpen        Boolean  @default(true)
   closedMessage String?
   updatedAt     DateTime @updatedAt
+}
+
+model Location {
+  id        String     @id @default(cuid())
+  name      String
+  level     Int                      // 1 = zone, 2 = sub-zone, 3 = hostel
+  parentId  String?
+  parent    Location?  @relation("LocationTree", fields: [parentId], references: [id])
+  children  Location[] @relation("LocationTree")
+  createdAt DateTime   @default(now())
+}
+
+model PendingLocation {
+  id          String   @id @default(cuid())
+  description String
+  parentId    String?
+  orderId     String?
+  reviewed    Boolean  @default(false)
+  createdAt   DateTime @default(now())
 }
