@@ -23,15 +23,15 @@ export default function OwnerNav() {
 
   return (
     <>
-      {/* ── Top Header — logo only ── */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-20">
+      {/* ── Top Header — mobile only, logo + menu button ── */}
+      <header className="md:hidden bg-white border-b border-gray-200 sticky top-0 z-20">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
           <button
             onClick={() => setIsOpen(true)}
             className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-gray-100 transition shrink-0"
             aria-label="Open menu"
           >
-            <span className="text-xl">☰</span>
+            <span className="text-xl text-gray-700">☰</span>
           </button>
           <span className="text-xl">🍟</span>
           <div>
@@ -45,19 +45,21 @@ export default function OwnerNav() {
         </div>
       </header>
 
-      {/* ── Overlay ── */}
+      {/* ── Invisible tap-to-close area — mobile only, no visual dimming ── */}
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 bg-black bg-opacity-40 z-30"
+          className="md:hidden fixed inset-0 z-30"
         />
       )}
 
-      {/* ── Side Panel ── */}
+      {/* ── Side Panel ──
+          Mobile: fixed, slides in/out over the page, hidden by default
+          Desktop (md+): always visible, permanently docked on the left */}
       <aside
-        className={`fixed top-0 left-0 h-full w-64 bg-white z-40 shadow-xl transition-transform duration-200 flex flex-col ${
+        className={`fixed top-0 left-0 h-full w-64 bg-white z-40 border-r border-gray-100 shadow-xl md:shadow-none flex flex-col transition-transform duration-200 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        } md:translate-x-0`}
       >
         {/* Panel header */}
         <div className="flex items-center justify-between px-4 py-4 border-b border-gray-100">
@@ -72,9 +74,10 @@ export default function OwnerNav() {
               </p>
             </div>
           </div>
+          {/* Close button — mobile only, since desktop panel never closes */}
           <button
             onClick={() => setIsOpen(false)}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition"
+            className="md:hidden w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition"
             aria-label="Close menu"
           >
             <span className="text-lg text-gray-400">✕</span>

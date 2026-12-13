@@ -392,7 +392,7 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-gray-50">
       <OwnerNav />
 
-      <main className="max-w-2xl mx-auto px-4 py-5 space-y-4">
+      <main className="max-w-2xl mx-auto px-4 py-5 space-y-4 md:ml-64">
 
         
         {/* ── Shop Open/Closed Switch ── */}

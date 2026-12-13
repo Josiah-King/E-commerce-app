@@ -169,7 +169,7 @@ export default function ProfileEditPage() {
                 onChange={(e) => setNickname(e.target.value)}
                 placeholder="e.g. ChapatiKing"
                 required
-                className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
               />
               <p className="text-xs text-gray-400 mt-1">
                 3-15 characters. Letters, numbers and underscores only.
@@ -187,7 +187,7 @@ export default function ProfileEditPage() {
                 onChange={(e) => setHostel(e.target.value)}
                 placeholder="e.g. Block A Hostel"
                 required
-                className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
               />
             </div>
 
@@ -202,7 +202,7 @@ export default function ProfileEditPage() {
                 onChange={(e) => setRoomNo(e.target.value)}
                 placeholder="e.g. A12"
                 required
-                className="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
               />
             </div>
 

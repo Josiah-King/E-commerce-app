@@ -272,7 +272,7 @@ export default function CheckoutPage() {
                 value={hostel}
                 onChange={(e) => setHostel(e.target.value)}
                 placeholder="e.g. Block A Hostel"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
               />
             </div>
 
@@ -286,7 +286,7 @@ export default function CheckoutPage() {
                 value={roomNo}
                 onChange={(e) => setRoomNo(e.target.value)}
                 placeholder="e.g. A12"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
               />
             </div>
           </div>
@@ -311,7 +311,7 @@ export default function CheckoutPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="e.g. 0712345678"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
             />
             <p className="text-xs text-gray-400 mt-1">
               Enter the Safaricom number to pay from
