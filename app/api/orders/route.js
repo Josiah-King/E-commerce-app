@@ -97,7 +97,7 @@ export async function POST(request) {
       )
     }
 
-    if (!phone || !hostel || !roomNo) {
+    if (!phone || !hostel) {
       return NextResponse.json(
         { error: 'Please fill in all delivery details' },
         { status: 400 }
@@ -119,7 +119,7 @@ export async function POST(request) {
         total,
         phone,
         hostel,
-        roomNo,
+        roomNo: roomNo || ''
         status: 'PENDING',
         items: {
           create: items.map((item) => ({

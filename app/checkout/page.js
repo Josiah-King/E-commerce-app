@@ -131,8 +131,8 @@ export default function CheckoutPage() {
       return
     }
 
-    if (!hostel || !roomNo) {
-      setError('Please fill in your delivery details')
+    if (!hostel) {
+      setError('Please select your delivery location')
       return
     }
 
@@ -272,12 +272,12 @@ export default function CheckoutPage() {
                 Location
               </label>
 
-              {hostel && !showPicker ? (
+              {hostel ? (
                 <div className="flex items-center justify-between bg-orange-50 border border-orange-100 rounded-lg px-4 py-3">
                   <p className="text-sm text-gray-800">{hostel}</p>
                   <button
                     type="button"
-                    onClick={() => setShowPicker(true)}
+                    onClick={() => setHostel('')}
                     className="text-xs font-semibold text-orange-500 hover:underline shrink-0 ml-3"
                   >
                     Change
@@ -288,7 +288,6 @@ export default function CheckoutPage() {
                   onSelect={(path, id) => {
                     setHostel(path)
                     setLocationId(id)
-                    setShowPicker(false)
                   }}
                 />
               )}
@@ -297,7 +296,7 @@ export default function CheckoutPage() {
             {/* Room / House Number */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Room / House Number
+                Room / House Number <span className="text-gray-400 font-normal">(optional)</span>
               </label>
               <input
                 type="text"

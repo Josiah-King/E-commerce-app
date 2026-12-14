@@ -23,6 +23,7 @@ export default function MenuPage() {
 
   const [products, setProducts] = useState([])
   const [cart, setCart] = useState({})
+  const [cartLoaded, setCartLoaded] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [activeOrder, setActiveOrder] = useState(null)
@@ -54,6 +55,21 @@ export default function MenuPage() {
       }
     }
     fetchProducts()
+  }, [])
+
+  // Restore cart from sessionStorage if the student is returning
+  // from checkout (via back button or Back link) rather than starting fresh
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem('cart')
+      if (saved) {
+        setCart(JSON.parse(saved))
+      }
+    } catch (error) {
+      console.error('Failed to restore cart:', error)
+    } finally {
+      setCartLoaded(true)
+    }
   }, [])
 
   // Check for active orders
@@ -127,6 +143,14 @@ export default function MenuPage() {
       }
     })
   }
+
+  // Keep sessionStorage in sync with the cart as it changes, so navigating
+  // away (browser back, the checkout Back button, etc.) and returning
+  // doesn't lose what's already been added
+  useEffect(() => {
+    if (!cartLoaded) return // don't overwrite saved cart before we've read it
+    sessionStorage.setItem('cart', JSON.stringify(cart))
+  }, [cart, cartLoaded])
 
   const totalItems = Object.values(cart).reduce(
     (sum, item) => sum + item.quantity, 0
