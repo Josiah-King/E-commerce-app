@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import LocationPicker from '../components/LocationPicker'
 
 export default function CheckoutPage() {
   const { data: session, status } = useSession()
@@ -15,6 +16,8 @@ export default function CheckoutPage() {
   const [phone, setPhone] = useState('')
   const [hostel, setHostel] = useState('')
   const [roomNo, setRoomNo] = useState('')
+  const [locationId, setLocationId] = useState(null)
+  const [showPicker, setShowPicker] = useState(false)
 
   // Form state
   const [error, setError] = useState('')
@@ -262,24 +265,39 @@ export default function CheckoutPage() {
           </h2>
 
           <div className="space-y-4">
-            {/* Hostel */}
+
+            {/* Location picker or selected summary */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Hostel
+                Location
               </label>
-              <input
-                type="text"
-                value={hostel}
-                onChange={(e) => setHostel(e.target.value)}
-                placeholder="e.g. Block A Hostel"
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
-              />
+
+              {hostel && !showPicker ? (
+                <div className="flex items-center justify-between bg-orange-50 border border-orange-100 rounded-lg px-4 py-3">
+                  <p className="text-sm text-gray-800">{hostel}</p>
+                  <button
+                    type="button"
+                    onClick={() => setShowPicker(true)}
+                    className="text-xs font-semibold text-orange-500 hover:underline shrink-0 ml-3"
+                  >
+                    Change
+                  </button>
+                </div>
+              ) : (
+                <LocationPicker
+                  onSelect={(path, id) => {
+                    setHostel(path)
+                    setLocationId(id)
+                    setShowPicker(false)
+                  }}
+                />
+              )}
             </div>
 
-            {/* Room Number */}
+            {/* Room / House Number */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Room Number
+                Room / House Number
               </label>
               <input
                 type="text"
