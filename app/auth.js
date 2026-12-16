@@ -51,8 +51,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           email: user.email,
           nickname: user.nickname,
           role: user.role,
-          hostel: user.hostel,
-          roomNo: user.roomNo,
+          lastLocation: user.lastLocation,
         }
       },
     }),
@@ -66,8 +65,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         token.id = user.id
         token.role = user.role
         token.nickname = user.nickname
-        token.hostel = user.hostel
-        token.roomNo = user.roomNo
+        token.lastLocation = user.lastLocation
       }
       return token
     },
@@ -79,8 +77,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         session.user.id = token.id
         session.user.role = token.role
         session.user.nickname = token.nickname
-        session.user.hostel = token.hostel
-        session.user.roomNo = token.roomNo
+        token.lastLocation = user.lastLocation
       }
       return session
     },

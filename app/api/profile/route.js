@@ -21,8 +21,6 @@ export async function GET() {
       where: { id: session.user.id },
       select: {
         nickname: true,
-        hostel: true,
-        roomNo: true,
         email: true,
       },
     })
@@ -51,12 +49,12 @@ export async function POST(request) {
     }
 
     // Get the data from the form
-    const { nickname, hostel, roomNo } = await request.json()
+    const { nickname } = await request.json()
 
     // Check all fields are filled
-    if (!nickname || !hostel || !roomNo) {
+    if (!nickname ) {
       return NextResponse.json(
-        { error: 'All fields are required' },
+        { error: 'Nickame is required' },
         { status: 400 }
       )
     }
@@ -89,7 +87,7 @@ export async function POST(request) {
     // Save the profile details to the database
     await prisma.user.update({
       where: { id: session.user.id },
-      data: { nickname, hostel, roomNo },
+      data: { nickname },
     })
 
     return NextResponse.json(

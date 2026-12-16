@@ -27,8 +27,7 @@ model User {
   email     String   @unique
   password  String
   nickname  String?  @unique
-  hostel    String?
-  roomNo    String?
+  lastLocation String?
   role      Role     @default(STUDENT)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

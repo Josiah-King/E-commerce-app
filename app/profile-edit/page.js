@@ -14,8 +14,6 @@ export default function ProfileEditPage() {
   const router = useRouter()
 
   const [nickname, setNickname] = useState('')
-  const [hostel, setHostel] = useState('')
-  const [roomNo, setRoomNo] = useState('')
 
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -44,8 +42,6 @@ export default function ProfileEditPage() {
         }
 
         setNickname(data.user?.nickname || '')
-        setHostel(data.user?.hostel || '')
-        setRoomNo(data.user?.roomNo || '')
       } catch (error) {
         setError('Failed to load profile')
       } finally {
@@ -66,7 +62,7 @@ export default function ProfileEditPage() {
       const response = await fetch('/api/profile', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nickname, hostel, roomNo }),
+        body: JSON.stringify({ nickname }),
       })
 
       const data = await response.json()
@@ -83,8 +79,6 @@ export default function ProfileEditPage() {
         user: {
           ...session?.user,
           nickname,
-          hostel,
-          roomNo,
         },
       })
 
@@ -174,36 +168,6 @@ export default function ProfileEditPage() {
               <p className="text-xs text-gray-400 mt-1">
                 3-15 characters. Letters, numbers and underscores only.
               </p>
-            </div>
-
-            {/* Hostel */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Hostel Name
-              </label>
-              <input
-                type="text"
-                value={hostel}
-                onChange={(e) => setHostel(e.target.value)}
-                placeholder="e.g. Block A Hostel"
-                required
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
-              />
-            </div>
-
-            {/* Room Number */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Room Number
-              </label>
-              <input
-                type="text"
-                value={roomNo}
-                onChange={(e) => setRoomNo(e.target.value)}
-                placeholder="e.g. A12"
-                required
-                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-400"
-              />
             </div>
 
             {/* Save Button */}

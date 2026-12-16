@@ -236,16 +236,15 @@ export default function MenuPage() {
             </div>
           </div>
 
-          {/* Delivery Badge */}
-          <div className="inline-flex items-center gap-2 bg-orange-400 rounded-2xl px-4 py-2">
-            <span className="text-white text-xs">📍</span>
-            <span className="text-white text-sm font-medium">
-              {session?.user?.hostel || 'Set your hostel'}
-              {session?.user?.roomNo
-                ? ` · Room ${session?.user?.roomNo}`
-                : ''}
-            </span>
-          </div>
+          {/* Last Delivery Location */}
+          {session?.user?.lastLocation && (
+            <div className="inline-flex items-center gap-2 bg-orange-400 rounded-2xl px-4 py-2">
+              <span className="text-white text-xs">📍</span>
+              <span className="text-white text-sm font-medium">
+                Last delivered to: {session.user.lastLocation}
+              </span>
+            </div>
+          )}
 
         </div>
       </div>
