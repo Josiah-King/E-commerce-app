@@ -186,17 +186,6 @@ export default function CheckoutPage() {
       // Clear cart from sessionStorage
       sessionStorage.removeItem('cart')
 
-      const data = await response.json()
-
-      if (!response.ok) {
-        setError(data.error || 'Failed to place order. Please try again.')
-        setLoading(false)
-        return
-      }
-
-      // Clear cart from sessionStorage
-      sessionStorage.removeItem('cart')
-
       // Remember this location for next time's pre-fill (fire-and-forget,
       // doesn't block navigating to the order tracking page)
       fetch('/api/profile/last-location', {
