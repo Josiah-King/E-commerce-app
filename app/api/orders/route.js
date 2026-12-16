@@ -119,7 +119,7 @@ export async function POST(request) {
         total,
         phone,
         hostel,
-        roomNo: roomNo || ''
+        roomNo: roomNo || '',
         status: 'PENDING',
         items: {
           create: items.map((item) => ({
