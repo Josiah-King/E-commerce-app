@@ -21,6 +21,7 @@ export async function POST(request) {
     const token = await getMpesaToken();
 
     const shortcode = process.env.MPESA_SHORTCODE;
+    const tillNumber = process.env.MPESA_TILL_NUMBER;
     const passkey = process.env.MPESA_PASSKEY;
 
     // Generate timestamp in the format Safaricom expects: YYYYMMDDHHmmss
@@ -46,7 +47,7 @@ export async function POST(request) {
           TransactionType: 'CustomerBuyGoodsOnline',
           Amount: amount,
           PartyA: formattedPhone,
-          PartyB: shortcode,
+          PartyB: tillNumber,
           PhoneNumber: formattedPhone,
           CallBackURL: process.env.MPESA_CALLBACK_URL,
           AccountReference: `Order-${orderId}`,
