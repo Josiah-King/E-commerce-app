@@ -12,6 +12,7 @@ export async function POST(request) {
     const callback = body.Body.stkCallback;
     const checkoutRequestId = callback.CheckoutRequestID;
     const resultCode = callback.ResultCode;
+    console.log('M-Pesa callback received:', JSON.stringify(callback));
 
     // Find the order this callback belongs to
     const order = await prisma.order.findUnique({
