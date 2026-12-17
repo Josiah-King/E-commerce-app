@@ -14,6 +14,7 @@ export default function OwnerNav() {
     { label: 'Products', icon: '🍟', href: '/products' },
     { label: 'Analytics', icon: '📊', href: '/analytics' },
     { label: 'Locations', icon: '📍', href: '/locations' },
+    { label: 'Location Requests', icon: '📨', href: '/location-requests' },
   ]
 
   function goTo(href) {
