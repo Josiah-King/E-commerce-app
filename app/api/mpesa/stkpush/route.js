@@ -32,7 +32,7 @@ export async function POST(request) {
     const password = Buffer.from(`${shortcode}${passkey}${timestamp}`).toString('base64');
 
     const response = await fetch(
-      'https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest',
+      'https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest',
       {
         method: 'POST',
         headers: {
@@ -43,7 +43,7 @@ export async function POST(request) {
           BusinessShortCode: shortcode,
           Password: password,
           Timestamp: timestamp,
-          TransactionType: 'CustomerPayBillOnline',
+          TransactionType: 'CustomerBuyGoodsOnline',
           Amount: amount,
           PartyA: formattedPhone,
           PartyB: shortcode,
